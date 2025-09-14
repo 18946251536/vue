@@ -1,0 +1,28 @@
+{
+  "bill": [
+    {
+      "id": "88749801",
+      "name": "iphone15ProMAX",
+      "price": 10000,
+      "creator": "小黑"
+    },
+    {
+      "id": "88749793",
+      "name": "MacPro",
+      "price": 25000,
+      "creator": "小黑"
+    },
+    {
+      "id": "88749780",
+      "name": "惠普笔记本电脑",
+      "price": 7250,
+      "creator": "小黑"
+    },
+    {
+      "id": "88749779",
+      "name": "小米手机",
+      "price": 1500,
+      "creator": "小黑"
+    }
+  ]
+}

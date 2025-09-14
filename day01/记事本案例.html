@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="./css/index.css" />
+<title>记事本</title>
+</head>
+<body>
+
+<!-- 主体区域 -->
+<section id="app">
+  <!-- 输入框 -->
+  <header class="header">
+    <h1>记事本</h1>
+    <input placeholder="请输入任务" class="new-todo" v-model="jobName"/>
+    <button class="add" @click="add()">添加任务</button>
+  </header>
+  <!-- 列表区域 -->
+  <section class="main">
+    <ul class="todo-list">
+      <li class="todo" v-for="(item,index) in list" :key="item.id">
+        <div class="view">
+          <span class="index">{{index+1}}、</span> <label>{{item.content}}</label>
+          <button class="destroy" @click="del(item.id)"></button>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <!-- 统计和清空 -->
+  <footer class="footer">
+    <!-- 统计 -->
+    <span class="todo-count">合 计:<strong>{{list.length}}</strong></span>
+    <!-- 清空 -->
+    <button class="clear-completed" @click="clear">
+      清空任务
+    </button>
+  </footer>
+</section>
+
+<!-- 底部 -->
+<script src="../js/vue.js"></script>
+<script>
+
+  const app = new Vue({
+    el: '#app',
+    data: {
+      jobName:'',
+        // 定义需要展示的任务项列表
+      list:[
+        {id:"1001",content:"吃饭"},
+        {id:"1002",content:"追剧"},
+        {id:"1003",content:"学习"},
+        {id:"1004",content:"看电影"},
+        {id:"1004",content:"晨跑"},
+      ]
+    },
+    methods:{
+        del(id){
+            this.list=this.list.filter(item=>item.id!==id)
+        },
+        add(){
+            // 为空的时候不能输入
+            if(this.jobName.trim()===''){
+                alert("输入的任务不能为空！")
+                return
+            }
+            // 
+            this.list.unshift({
+                id: +new Date(),
+                content:this.jobName
+            })
+            // 每次插入后，输入栏清空
+            this.jobName=''
+
+        },
+        clear(){
+            this.list=[]
+        }
+    }
+
+  })
+
+</script>
+</body>
+</html>
